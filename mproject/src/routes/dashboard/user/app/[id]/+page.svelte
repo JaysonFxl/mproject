@@ -1,0 +1,271 @@
+<script lang="ts">
+	import type { PageData } from './$types';
+	import { goto } from '$app/navigation';
+
+	export let data: PageData;
+	
+	const { app } = data;
+
+	function goBack() {
+		goto('/dashboard/user');
+	}
+
+	function openQuickAction(url: string) {
+		if (url.startsWith('http')) {
+			window.open(url, '_blank');
+		} else {
+			goto(url);
+		}
+	}
+
+	function openMainApp() {
+		if (app.url.startsWith('http')) {
+			window.open(app.url, '_blank');
+		} else {
+			goto(app.url);
+		}
+	}
+</script>
+
+<svelte:head>
+	<title>{app.name} - MILLARSTIC</title>
+</svelte:head>
+
+<div class="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-purple-900">
+	<!-- Header -->
+	<header class="relative z-10 bg-gradient-to-b from-black/80 to-transparent border-b border-white/10">
+		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+			<div class="flex justify-between items-center py-6">
+				<div class="flex items-center space-x-4">
+					<!-- Botón Volver -->
+					<button
+						on:click={goBack}
+						class="flex items-center space-x-2 text-gray-400 hover:text-white transition-colors duration-200 group"
+					>
+						<svg class="h-5 w-5 group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+						</svg>
+						<span class="text-sm font-medium">Volver al Dashboard</span>
+					</button>
+					
+					<!-- Breadcrumb -->
+					<div class="flex items-center space-x-2 text-sm text-gray-400">
+						<span>Mi Dashboard</span>
+						<svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+						</svg>
+						<span>Aplicaciones</span>
+						<svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+						</svg>
+						<span class="text-white font-medium">{app.name}</span>
+					</div>
+				</div>
+
+				<!-- Logo MILLARSTIC -->
+				<div class="flex items-center">
+					<div class="h-8 w-8 bg-gradient-to-br from-sky-500 to-emerald-500 rounded mr-2">
+						<svg class="h-8 w-8 text-white p-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+						</svg>
+					</div>
+					<span class="text-xl font-bold text-white">MILLARSTIC</span>
+				</div>
+			</div>
+		</div>
+	</header>
+
+	<!-- Hero Section de la Aplicación -->
+	<section class="relative py-12 overflow-hidden">
+		<div class="absolute inset-0 bg-gradient-to-r {app.color} opacity-10"></div>
+		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+			<div class="flex items-start space-x-6">
+				<!-- Icono de la App -->
+				<div class="flex-shrink-0">
+					<div class="w-24 h-24 bg-gradient-to-br {app.color} rounded-2xl flex items-center justify-center text-4xl shadow-2xl">
+						{app.icon}
+					</div>
+				</div>
+				
+				<!-- Información Principal -->
+				<div class="flex-1">
+					<div class="flex items-center space-x-4 mb-3">
+						<h1 class="text-4xl font-bold text-white">{app.name}</h1>
+						<span class="px-3 py-1 bg-emerald-500/20 text-emerald-300 rounded-full text-sm font-medium border border-emerald-500/30">
+							Disponible
+						</span>
+					</div>
+					
+					<p class="text-xl text-gray-300 mb-4 max-w-3xl">{app.description}</p>
+					
+					<!-- Metadatos Limitados para Usuario -->
+					<div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-6">
+						<div class="bg-white/5 backdrop-blur-sm rounded-lg p-3">
+							<p class="text-gray-400 text-sm">Categoría</p>
+							<p class="text-white font-semibold">{app.category}</p>
+						</div>
+						<div class="bg-white/5 backdrop-blur-sm rounded-lg p-3">
+							<p class="text-gray-400 text-sm">Estado</p>
+							<p class="text-emerald-400 font-semibold">Activo</p>
+						</div>
+						<div class="bg-white/5 backdrop-blur-sm rounded-lg p-3">
+							<p class="text-gray-400 text-sm">Última Actualización</p>
+							<p class="text-white font-semibold text-sm">{app.lastUpdate}</p>
+						</div>
+					</div>
+					
+					<!-- Botón Principal -->
+					<button
+						on:click={openMainApp}
+						class="bg-gradient-to-r {app.color} hover:opacity-90 text-white px-8 py-3 rounded-xl font-semibold shadow-lg transition-all duration-300 transform hover:scale-105 flex items-center space-x-2"
+					>
+						<svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+						</svg>
+						<span>Acceder a Aplicación</span>
+					</button>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Contenido Principal -->
+	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+		<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+			
+			<!-- Columna Principal: Descripción y Accesos -->
+			<div class="lg:col-span-2 space-y-8">
+				
+				<!-- Descripción -->
+				<div class="bg-white/5 backdrop-blur-lg rounded-2xl p-8 border border-white/10">
+					<h2 class="text-2xl font-bold text-white mb-4 flex items-center">
+						<svg class="h-6 w-6 mr-3 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+						</svg>
+						Acerca de esta Aplicación
+					</h2>
+					<p class="text-gray-300 leading-relaxed text-lg">{app.detailedDescription}</p>
+				</div>
+
+				<!-- Mis Accesos Rápidos -->
+				<div class="bg-white/5 backdrop-blur-lg rounded-2xl p-8 border border-white/10">
+					<h2 class="text-2xl font-bold text-white mb-6 flex items-center">
+						<svg class="h-6 w-6 mr-3 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+						</svg>
+						Mis Accesos Rápidos
+					</h2>
+					
+					<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+						{#each app.quickActions as action}
+							<button
+								on:click={() => openQuickAction(action.url)}
+								class="group flex items-center space-x-4 p-4 bg-white/5 hover:bg-white/10 rounded-xl border border-white/10 hover:border-white/20 transition-all duration-300"
+							>
+								<div class="w-12 h-12 bg-gradient-to-br {app.color} rounded-lg flex items-center justify-center text-xl group-hover:scale-110 transition-transform">
+									{action.icon}
+								</div>
+								<div class="text-left">
+									<h3 class="text-white font-semibold group-hover:text-sky-300 transition-colors">{action.name}</h3>
+									<p class="text-gray-400 text-sm">Acceder a {action.name.toLowerCase()}</p>
+								</div>
+								<svg class="h-5 w-5 text-gray-400 group-hover:text-white group-hover:translate-x-1 transition-all ml-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+								</svg>
+							</button>
+						{/each}
+					</div>
+				</div>
+
+				<!-- Ayuda y Soporte -->
+				<div class="bg-white/5 backdrop-blur-lg rounded-2xl p-8 border border-white/10">
+					<h2 class="text-2xl font-bold text-white mb-6 flex items-center">
+						<svg class="h-6 w-6 mr-3 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+						</svg>
+						¿Necesitas Ayuda?
+					</h2>
+					
+					<div class="space-y-4">
+						<div class="p-4 bg-sky-500/10 rounded-lg border border-sky-500/20">
+							<h3 class="text-white font-semibold mb-2">📚 Guías y Tutoriales</h3>
+							<p class="text-gray-300 text-sm">Accede a la documentación completa para aprender a usar todas las funcionalidades.</p>
+						</div>
+						<div class="p-4 bg-emerald-500/10 rounded-lg border border-emerald-500/20">
+							<h3 class="text-white font-semibold mb-2">💬 Soporte Técnico</h3>
+							<p class="text-gray-300 text-sm">Contacta con el equipo de soporte si tienes algún problema o pregunta.</p>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Columna Derecha: Mi Información -->
+			<div class="space-y-8">
+				
+				<!-- Mis Estadísticas -->
+				<div class="bg-white/5 backdrop-blur-lg rounded-2xl p-6 border border-white/10">
+					<h3 class="text-xl font-bold text-white mb-4 flex items-center">
+						<svg class="h-5 w-5 mr-2 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+						</svg>
+						Mi Actividad
+					</h3>
+					
+					<div class="space-y-4">
+						<div class="flex justify-between items-center">
+							<span class="text-gray-300">Tareas Pendientes</span>
+							<span class="text-white font-bold text-xl">{app.stats.myTasks}</span>
+						</div>
+						<div class="flex justify-between items-center">
+							<span class="text-gray-300">Completadas Hoy</span>
+							<span class="text-emerald-400 font-bold text-xl">{app.stats.completedToday}</span>
+						</div>
+						<div class="flex justify-between items-center">
+							<span class="text-gray-300">Disponibilidad</span>
+							<span class="text-sky-400 font-bold">{app.stats.uptime}</span>
+						</div>
+					</div>
+				</div>
+
+				<!-- Mi Estado -->
+				<div class="bg-white/5 backdrop-blur-lg rounded-2xl p-6 border border-white/10">
+					<h3 class="text-xl font-bold text-white mb-6 flex items-center">
+						<svg class="h-5 w-5 mr-2 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+						</svg>
+						Mi Perfil
+					</h3>
+					
+					<div class="space-y-4">
+						<div class="flex items-center space-x-3 p-3 bg-white/5 rounded-lg">
+							<!-- Avatar -->
+							<div class="w-10 h-10 bg-gradient-to-br from-sky-500 to-emerald-500 rounded-full flex items-center justify-center text-white font-semibold text-sm relative">
+								US
+								<div class="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-emerald-400 border-2 border-slate-800 rounded-full"></div>
+							</div>
+							
+							<!-- Información del Usuario -->
+							<div class="flex-1">
+								<h4 class="text-white font-semibold text-sm">Usuario</h4>
+								<p class="text-gray-400 text-xs">user@empresa.com</p>
+								<p class="text-gray-500 text-xs">Conectado ahora</p>
+							</div>
+							
+							<!-- Estado -->
+							<div class="flex-shrink-0">
+								<span class="px-2 py-1 rounded-full text-xs font-medium border bg-emerald-500/20 text-emerald-300 border-emerald-500/30">
+									Activo
+								</span>
+							</div>
+						</div>
+						
+						<!-- Acceso Rápido al Perfil -->
+						<button class="w-full bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 px-4 py-3 rounded-lg text-sm font-medium transition-colors border border-sky-500/30">
+							Editar Mi Perfil
+						</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

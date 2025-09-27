@@ -1,0 +1,71 @@
+/* MILLARSTIC Brand Colors */
+
+:root {
+  /* Colores principales del logo MILLARSTIC */
+  --millarstic-blue-primary: #0EA5E9;      /* Azul cyan vibrante principal */
+  --millarstic-blue-dark: #0284C7;         /* Azul más profundo */
+  --millarstic-blue-light: #38BDF8;        /* Azul más claro */
+  
+  --millarstic-green-primary: #10B981;     /* Verde esmeralda principal */
+  --millarstic-green-light: #34D399;       /* Verde más claro */
+  --millarstic-green-dark: #059669;        /* Verde más oscuro */
+  
+  /* Colores de apoyo */
+  --millarstic-slate-900: #0F172A;         /* Fondo oscuro principal */
+  --millarstic-slate-800: #1E293B;         /* Fondo oscuro secundario */
+  --millarstic-gray-300: #D1D5DB;          /* Texto secundario */
+  --millarstic-gray-400: #9CA3AF;          /* Texto placeholder */
+  
+  /* Gradientes de marca */
+  --millarstic-gradient-primary: linear-gradient(135deg, var(--millarstic-blue-primary), var(--millarstic-green-primary));
+  --millarstic-gradient-secondary: linear-gradient(135deg, var(--millarstic-blue-dark), var(--millarstic-green-dark));
+  --millarstic-gradient-bg: linear-gradient(135deg, var(--millarstic-slate-900), var(--millarstic-blue-primary), var(--millarstic-green-primary));
+  
+  /* Estados interactivos */
+  --millarstic-hover-blue: #0284C7;
+  --millarstic-hover-green: #059669;
+  --millarstic-focus-ring: #0EA5E9;
+  
+  /* Transparencias */
+  --millarstic-blue-10: rgba(14, 165, 233, 0.1);
+  --millarstic-blue-20: rgba(14, 165, 233, 0.2);
+  --millarstic-green-10: rgba(16, 185, 129, 0.1);
+  --millarstic-green-20: rgba(16, 185, 129, 0.2);
+}
+
+/* Clases utilitarias de la marca */
+.millarstic-text-primary {
+  color: var(--millarstic-blue-primary);
+}
+
+.millarstic-text-secondary {
+  color: var(--millarstic-green-primary);
+}
+
+.millarstic-bg-gradient {
+  background: var(--millarstic-gradient-primary);
+}
+
+.millarstic-bg-gradient-hover {
+  background: var(--millarstic-gradient-secondary);
+}
+
+.millarstic-border-primary {
+  border-color: var(--millarstic-blue-primary);
+}
+
+.millarstic-border-secondary {
+  border-color: var(--millarstic-green-primary);
+}
+
+/* Estados de focus para formularios */
+.millarstic-focus {
+  --tw-ring-color: var(--millarstic-focus-ring);
+}
+
+/* Ejemplo de uso en componentes */
+/*
+<button class="millarstic-bg-gradient hover:millarstic-bg-gradient-hover text-white">
+  Botón MILLARSTIC
+</button>
+*/
